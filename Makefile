@@ -16,7 +16,8 @@ YELLOW?= "033[0;33;1m"
 NONE?="\033[0m"
 GOTOY?= "\033[%dC"
 
-CFLAGS += -Wall -g -pthread
+FFMPEG_FLAG = -lavformat -lavcodec -lavutil -lswresample -lswscale -lavfilter -lavdevice -lm -lpthread
+CFLAGS += -Wall -g -pthread $(FFMPEG_FLAG)
 
 include $(PROJECT_DIR)/source/Makefile.mk
 
